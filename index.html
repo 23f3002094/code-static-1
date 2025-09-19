@@ -1,99 +1,137 @@
-{% extends "base.html" %}
-{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  <title>CODE Employee Page</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
 
-<section id="home" class="hero-banner">
-  <img src="images/hero-banner.png" alt="Banner">
-</section>
-
-<section id="about" class="about-section">
-  <div class="about-wrapper">
-    <!-- Maroon rectangle -->
-    <div class="about-accent"></div>
-
-    <!-- Image -->
-    <div class="about-image">
-      <img src="images/teamwork.png" alt="About CODE">
+<header class="main-header">
+  <div class="header-top">
+    <!-- Background wave image -->
+    <div class="logo-bg">
+      <img src="images/logo-bg.png" alt="Background Wave">
     </div>
 
-    <!-- About Text -->
-    <div class="about-text">
-      <h2>About</h2>
-      <p>
-        Centre for Outreach and Digital Education (CODE) is the centre which coordinates all 
-        non-campus academic & outreach activities from IIT Madras. This was formerly called 
-        Centre for Continuing Education (CCE) started in 1986.
-      </p>
-    </div>
-  </div>
-</section>
-
-<section id="coordinator" class="section-title">
-  <h2><span class="highlight">COURSE</span> COORDINATOR</h2>
-</section>
-
-<section class="employees">
-  <div class="container">
-    <!-- Employee 1 -->
-    <div class="employee-card">
-      <img src="images/andrew.jpg" alt="Andrew Thangaraj">
-      <h3>Andrew Thangaraj</h3>
-      <p style="color: black;">Chair CODE</p>
-      <p>IIT Madras</p>
-      <!-- data-employee must match the key in employeeData below -->
-      <a href="#" class="view-profile" data-employee="andrew">
-        <img src="images/profile.svg" alt="Profile Icon" class="profile-icon">
-        View Profile
-      </a>
+    <!-- Logo on top -->
+    <div class="logo-wrap">
+      <img src="images/logo.png" alt="Logo">
     </div>
 
-    <!-- Employee 2 -->
-    <div class="employee-card">
-      <img src="images/andrew.jpg" alt="Jane Smith">
-      <h3>Jane Smith</h3>
-      <p style="color: black;">Assistant Coordinator</p>
-      <p>IIT Madras</p>
-      <a href="#" class="view-profile" data-employee="jane">
-        <img src="images/profile.svg" alt="Profile Icon" class="profile-icon">
-        View Profile
-      </a>
+    <!-- Title text on the right -->
+    <div class="header-title">
+      Centre for Outreach and Digital Education (CODE), IIT Madras
     </div>
   </div>
-</section>
 
-<div id="employeeModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
-  <div class="modal-content" role="document">
-    <!-- Close button -->
-    <button class="modal-close" aria-label="Close modal">&times;</button>
+  <nav class="nav-bar">
+    <ul class="nav-list">
+      <li><a href="#home">HOME</a></li>
+      <li><a href="#about">ABOUT US</a></li>
+      <li><a href="#coordinator">CO-ORDINATOR</a></li>
+      <li><a href="#contact">CONTACT</a></li>
+    </ul>
+  </nav>
+</header>
 
-    <!-- Quote icon -->
-    <img class="quote-img" src="images/Quote.svg" alt="Quote mark" />
+<main>
 
-    <img class="arrow-img" src="images/arrow-circle.svg" alt="Arrow circle" />
+  <section id="home" class="hero-banner">
+    <img src="images/hero-banner.png" alt="Banner">
+  </section>
 
-    <!-- Main body wrapper -->
-    <div class="modal-body">
-      <div class="profile-container">
-        <!-- Left: Profile image -->
-        <div class="profile-img">
-          <img id="modalImage" src="" alt="Employee photo">
-        </div>
+  <section id="about" class="about-section">
+    <div class="about-wrapper">
+      <!-- Maroon rectangle -->
+      <div class="about-accent"></div>
 
-        <!-- Right: Text content -->
-        <div class="profile-text">
-          <h2 id="modalName"></h2>
-          <p class="role" id="modalRole"></p>
-          <p id="modalDesc"></p>
-        </div>
+      <!-- Image -->
+      <div class="about-image">
+        <img src="images/teamwork.png" alt="About CODE">
+      </div>
+
+      <!-- About Text -->
+      <div class="about-text">
+        <h2>About</h2>
+        <p>
+          Centre for Outreach and Digital Education (CODE) is the centre which coordinates all 
+          non-campus academic & outreach activities from IIT Madras. This was formerly called 
+          Centre for Continuing Education (CCE) started in 1986.
+        </p>
       </div>
     </div>
+  </section>
 
-    <!-- Footer badge -->
-    <div class="modal-footer">
-      <h3 id="modalBadgeName"></h3>
-      <p id="modalBadgeRole"></p>
+  <section id="coordinator" class="section-title">
+    <h2><span class="highlight">COURSE</span> COORDINATOR</h2>
+  </section>
+
+  <section class="employees">
+    <div class="container">
+      <!-- Employee 1 -->
+      <div class="employee-card">
+        <img src="images/andrew.jpg" alt="Andrew Thangaraj">
+        <h3>Andrew Thangaraj</h3>
+        <p style="color: black;">Chair CODE</p>
+        <p>IIT Madras</p>
+        <a href="#" class="view-profile" data-employee="andrew">
+          <img src="images/profile.svg" alt="Profile Icon" class="profile-icon">
+          View Profile
+        </a>
+      </div>
+
+      <!-- Employee 2 -->
+      <div class="employee-card">
+        <img src="images/andrew.jpg" alt="Jane Smith">
+        <h3>Jane Smith</h3>
+        <p style="color: black;">Assistant Coordinator</p>
+        <p>IIT Madras</p>
+        <a href="#" class="view-profile" data-employee="jane">
+          <img src="images/profile.svg" alt="Profile Icon" class="profile-icon">
+          View Profile
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <div id="employeeModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-content" role="document">
+      <!-- Close button -->
+      <button class="modal-close" aria-label="Close modal">&times;</button>
+
+      <!-- Quote icon -->
+      <img class="quote-img" src="images/Quote.svg" alt="Quote mark" />
+      <img class="arrow-img" src="images/arrow-circle.svg" alt="Arrow circle" />
+
+      <!-- Main body wrapper -->
+      <div class="modal-body">
+        <div class="profile-container">
+          <!-- Left: Profile image -->
+          <div class="profile-img">
+            <img id="modalImage" src="" alt="Employee photo">
+          </div>
+
+          <!-- Right: Text content -->
+          <div class="profile-text">
+            <h2 id="modalName"></h2>
+            <p class="role" id="modalRole"></p>
+            <p id="modalDesc"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer badge -->
+      <div class="modal-footer">
+        <h3 id="modalBadgeName"></h3>
+        <p id="modalBadgeRole"></p>
+      </div>
     </div>
   </div>
-</div>
+
+</main>
 
 <footer id="contact" class="contact-section">
   <div class="contact-header">
@@ -198,4 +236,5 @@
   });
 </script>
 
-{% endblock %}
+</body>
+</html>
