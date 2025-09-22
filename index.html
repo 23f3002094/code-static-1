@@ -1,138 +1,274 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
-  <title>CODE Employee Page</title>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+{% extends "base.html" %}
+{% block content %}
 
-<header class="main-header">
-  <div class="header-top">
-    <!-- Background wave image -->
-    <div class="logo-bg">
-      <img src="images/logo-bg.png" alt="Background Wave">
+
+<section  id="home" class="hero-banner">
+  <img src="images/hero-banner.png" alt="Banner">
+</section>
+
+
+
+<section id="about" class="about-section">
+  <div class="about-wrapper">
+    <!-- Maroon rectangle -->
+    <div class="about-accent"></div>
+
+    <!-- Image -->
+    <div class="about-image">
+      <img src="images/teamwork.png" alt="About CODE">
     </div>
 
-    <!-- Logo on top -->
-    <div class="logo-wrap">
-      <img src="images/logo.png" alt="Logo">
-    </div>
-
-    <!-- Title text on the right -->
-    <div class="header-title">
-      Centre for Outreach and Digital Education (CODE), IIT Madras
+    <!-- About Text -->
+    <div class="about-text">
+      <h2>About</h2>
+      <p>
+        Centre for Outreach and Digital Education (CODE) is the centre which coordinates all 
+        non-campus academic & outreach activities from IIT Madras. This was formerly called 
+        Centre for Continuing Education (CCE) started in 1986.
+      </p>
     </div>
   </div>
+</section>
 
-  <nav class="nav-bar">
-    <ul class="nav-list">
-      <li><a href="#home">HOME</a></li>
-      <li><a href="#about">ABOUT US</a></li>
-      <li><a href="#coordinator">CO-ORDINATOR</a></li>
-      <li><a href="#contact">CONTACT</a></li>
-    </ul>
-  </nav>
-</header>
 
-<main>
 
-  <section id="home" class="hero-banner">
-    <img src="images/hero-banner.png" alt="Banner">
-  </section>
+<section id="coordinator" class="section-title">
 
-  <section id="about" class="about-section">
-    <div class="about-wrapper">
-      <!-- Maroon rectangle -->
-      <div class="about-accent"></div>
+  <h2><span class="highlight">COURSE</span> COORDINATOR</h2>
 
-      <!-- Image -->
-      <div class="about-image">
-        <img src="images/teamwork.png" alt="About CODE">
-      </div>
+</section>
 
-      <!-- About Text -->
-      <div class="about-text">
-        <h2>About</h2>
-        <p>
-          Centre for Outreach and Digital Education (CODE) is the centre which coordinates all 
-          non-campus academic & outreach activities from IIT Madras. This was formerly called 
-          Centre for Continuing Education (CCE) started in 1986.
-        </p>
-      </div>
+<section class="employees">
+  <div class="container">
+    <!-- Employee 1 -->
+    <div class="employee-card">
+      <img src="images/andrew.jpg" alt="Andrew Thangaraj">
+      <h3>Andrew Thangaraj</h3>
+      <p style="color: black;">Chair CODE</p>
+      <p>IIT Madras</p>
+      <!-- data-employee must match the key in employeeData below -->
+      <a href="#" class="view-profile" data-employee="andrew">
+        <img src="images/profile.svg" alt="Profile Icon" class="profile-icon">
+        View Profile
+      </a>
+
     </div>
-  </section>
 
-  <section id="coordinator" class="section-title">
-    <h2><span class="highlight">COURSE</span> COORDINATOR</h2>
-  </section>
-
-  <section class="employees">
-    <div class="container">
-      <!-- Employee 1 -->
-      <div class="employee-card">
-        <img src="images/andrew.jpg" alt="Andrew Thangaraj">
-        <h3>Andrew Thangaraj</h3>
-        <p style="color: black;">Chair CODE</p>
-        <p>IIT Madras</p>
-        <a href="#" class="view-profile" data-employee="andrew">
-          <img src="images/profile.svg" alt="Profile Icon" class="profile-icon">
-          View Profile
-        </a>
-      </div>
-
-      <!-- Employee 2 -->
-      <div class="employee-card">
-        <img src="images/andrew.jpg" alt="Jane Smith">
-        <h3>Jane Smith</h3>
-        <p style="color: black;">Assistant Coordinator</p>
-        <p>IIT Madras</p>
-        <a href="#" class="view-profile" data-employee="jane">
-          <img src="images/profile.svg" alt="Profile Icon" class="profile-icon">
-          View Profile
-        </a>
-      </div>
+    <!-- Employee 2 -->
+    <div class="employee-card">
+      <img src="images/andrew.jpg" alt="Jane Smith">
+      <h3>Jane Smith</h3>
+      <p style="color: black;">Assistant Coordinator</p>
+      <p>IIT Madras</p>
+      <a href="#" class="view-profile" data-employee="jane">
+        <img src="images/profile.svg" alt="Profile Icon" class="profile-icon">
+        View Profile
+      </a>
     </div>
-  </section>
 
-  <div id="employeeModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
-    <div class="modal-content" role="document">
-      <!-- Close button -->
-      <button class="modal-close" aria-label="Close modal">&times;</button>
+    <!-- Add more employee cards: set data-employee="your_key" -->
+  </div>
+</section>
 
-      <!-- Quote icon -->
-      <img class="quote-img" src="images/Quote.svg" alt="Quote mark" />
-      <img class="arrow-img" src="images/arrow-circle.svg" alt="Arrow circle" />
+<div id="employeeModal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="modal-content" role="document">
+    <!-- Close button -->
+    <button class="modal-close" aria-label="Close modal">&times;</button>
 
-      <!-- Main body wrapper -->
-      <div class="modal-body">
-        <div class="profile-container">
-          <!-- Left: Profile image -->
-          <div class="profile-img">
-            <img id="modalImage" src="" alt="Employee photo">
-          </div>
+    <img class="grey-quote-img" src="images/grey-quote.svg" alt="Quote mark" />
 
-          <!-- Right: Text content -->
-          <div class="profile-text">
-            <h2 id="modalName"></h2>
-            <p class="role" id="modalRole"></p>
-            <p id="modalDesc"></p>
-          </div>
+    <!-- Quote icon -->
+    <img class="quote-img" src="images/Quote.svg" alt="Quote mark" />
+
+    <img class="arrow-img" src="images/arrow-circle.svg" alt="Arrow circle" />
+
+    <!-- Main body wrapper -->
+    <div class="modal-body">
+      <div class="profile-container">
+        <!-- Left: Profile image -->
+        <div class="profile-img">
+          <img id="modalImage" src="" alt="Employee photo">
+        </div>
+
+        <!-- Right: Text content -->
+        <div class="profile-text">
+          <!-- remove ❝ since we now use the SVG -->
+          <h2 id="modalName"></h2>
+          <p class="role" id="modalRole"></p>
+          <p id="modalDesc"></p>
         </div>
       </div>
+    </div>
 
-      <!-- Footer badge -->
-      <div class="modal-footer">
-        <h3 id="modalBadgeName"></h3>
-        <p id="modalBadgeRole"></p>
-      </div>
+
+
+
+
+
+
+    <!-- Footer badge -->
+    <div class="modal-footer">
+      <h3 id="modalBadgeName"></h3>
+      <p id="modalBadgeRole"></p>
     </div>
   </div>
+</div>
+
+
+
+
+
+<div id="profileDetailModal" class="profile-detail-modal" aria-hidden="true" role="dialog" aria-modal="true">
+  <div class="profile-detail-modal-content" role="document">
+    <button class="profile-detail-modal-close" aria-label="Close modal">&times;</button>
+
+    <div class="profile-detail-inner-layout">
+        <div class="profile-detail-left-panel">
+            <img id="profileModalImage" src="" alt="Employee photo" class="profile-detail-profile-img">
+            <div class="profile-detail-left-bottom">
+                <img src="images/laptop-icon.svg" alt="Laptop icon" class="profile-detail-laptop-icon">
+                <p class="profile-detail-left-role-title">ROLE AT CODE</p>
+                <p id="profileModalLeftRoleDesc" class="profile-detail-left-role-desc"></p>
+            </div>
+        </div>
+
+        <div class="profile-detail-right-panel">
+            <div class="profile-detail-right-header">
+                <h2 id="profileModalName" class="profile-detail-right-name"></h2>
+                <p id="profileModalRole" class="profile-detail-right-title"></p>
+                <img src="images/stars-notes-icon.svg" alt="Stars and Notes icon" class="profile-detail-stars-notes-icon">
+            </div>
+            <div class="profile-detail-right-divider"></div>
+            <div class="profile-detail-right-body">
+                <h3 class="profile-detail-about-you-header">
+                    <img src="images/arrow-modal.svg" alt="Arrow icon" class="profile-detail-arrow-circle-icon">
+                    About you
+                </h3>
+                <p id="profileModalDesc" class="profile-detail-right-desc"></p>
+            </div>
+        </div>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+<section id="codeteam" class="section-title">
+  <h2>
+    <span class="code-highlight">CODE</span>
+    <span class="team-normal">TEAM</span>
+  </h2>
+</section>
+
+
+
+
+
+
+
+<div class="team-layout-container">
+
+  <aside class="employee-sidebar" aria-label="CODE Team sidebar">
+    <div class="sidebar-inner">
+      <div class="sidebar-header" role="heading" aria-level="3">
+        <span class="code">CODE</span>
+        <span class="team">TEAM</span>
+      </div>
+      <div class="choose-row" role="button" tabindex="0" aria-pressed="false">
+        <span class="choose-label">CHOOSE</span>
+        <button class="caret" aria-label="Open team list" title="Open team list">▾</button>
+      </div>
+      <ul class="sidebar-list" role="list">
+        <li class="list-item" role="listitem">ACCOUNTS</li>
+        <li class="list-item" role="listitem">CODE CHAPTER</li>
+        <li class="list-item" role="listitem">CSR</li>
+        <li class="list-item" role="listitem">DESIGN</li>
+        <li class="list-item" role="listitem">DEV</li>
+        <li class="list-item" role="listitem">EXAM</li>
+        <li class="list-item" role="listitem">EXECUTIVE EDUCATION</li>
+        <li class="list-item" role="listitem">ICMAI</li>
+        <li class="list-item" role="listitem">IIC</li>
+        <li class="list-item" role="listitem">LC</li>
+        <li class="list-item" role="listitem">MARKETING</li>
+        <li class="list-item" role="listitem">OPS</li>
+        <li class="list-item" role="listitem">PORTAL</li>
+        <li class="list-item" role="listitem">QIP</li>
+        <li class="list-item" role="listitem">SCHOOL CONNECT</li>
+        <li class="list-item" role="listitem">SOCIAL MEDIA</li>
+        <li class="list-item" role="listitem">STUDIO</li>
+        <li class="list-item" role="listitem">SUPPORT</li>
+        <li class="list-item" role="listitem">TECH OPS</li>
+        <li class="list-item" role="listitem">TRANSLATION</li>
+        <li class="list-item" role="listitem">WMT</li>
+        <li class="list-item" role="listitem">WORKFLOW</li>
+      </ul>
+    </div>
+  </aside>
+
+  <main class="employee-grid-container">
+
+
+    <div class="employee-profile-card">
+      <div class="card-top-section">
+        <div class="profile-image-wrapper">
+          <img src="images/employee.png" alt="Sangeetha Jayakumar" class="profile-image">
+        </div>
+        <div class="profile-info">
+          <h2 class="employee-name">Sangeetha Jayakumar</h2>
+          <p class="employee-title">Accounts Lead, NPTEL</p>
+          <div class="info-divider"></div>
+          <a href="#" class="view-profile-link" data-employee="sangeetha">
+            <img src="images/profile.svg" alt="Profile Icon" class="link-icon">
+            <span>View profile</span>
+          </a>
+        </div>
+      </div>
+      <div class="card-bottom-section">
+        <div class="contact-item">
+          <img src="images/white-phone.svg" alt="Phone" class="contact-icon">
+          <span class="contact-text">+91 80724 99582</span>
+        </div>
+        <div class="contact-item">
+          <img src="images/white-mail.png" alt="Email" class="contact-icon">
+          <span class="contact-text">sangeetha@nptel.iitm.ac.in</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="employee-profile-card">
+      <div class="card-top-section">
+        <div class="profile-image-wrapper">
+          <img src="images/employee.png" alt="New Employee" class="profile-image">
+        </div>
+        <div class="profile-info">
+          <h2 class="employee-name">Another Employee</h2>
+          <p class="employee-title">Their Role, Department</p>
+          <div class="info-divider"></div>
+          <a href="#" class="view-profile-link" data-employee="another">
+            <img src="images/profile.svg" alt="Profile Icon" class="link-icon">
+            <span>View profile</span>
+          </a>
+        </div>
+      </div>
+      <div class="card-bottom-section">
+        <div class="contact-item">
+          <img src="images/white-phone.svg" alt="Phone" class="contact-icon">
+          <span class="contact-text">+91 00000 00000</span>
+        </div>
+        <div class="contact-item">
+          <img src="images/white-mail.png" alt="Email" class="contact-icon">
+          <span class="contact-text">employee@example.com</span>
+        </div>
+      </div>
+    </div>
 
 </main>
 
+
+</div>  <!-- importantttt-->
 <footer id="contact" class="contact-section">
   <div class="contact-header">
     Contact Us
@@ -159,6 +295,7 @@
         office@code.iitm.ac.in
       </p>
     </div>
+
   </div>
 
   <!-- Social + Copyright -->
@@ -178,33 +315,43 @@
 </footer>
 
 <script>
+  // employee data: image URLs resolved via Flask url_for (Jinja)
   const employeeData = {
     "andrew": {
       name: "Andrew Thangaraj",
       role: "Chair CODE, IIT Madras",
-      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit...",
+      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Cras laoreet enim id felis lacinia, a finibus nisl ultrices. Nam sem neque, laoreet vel turpis sit amet, rutrum tempus nunc. Fusce iaculis auctor velit, et lacinia ex eleifend ac. Nunc non iaculis tortor. In vitae ligula non massa pulvinar eleifend. Aliquam interdum felis eu orci auctor posuere. Nullam ullamcorper lacinia nulla, sit amet pharetra sem eleifend quis. ",
       image: "images/andrew.jpg"
     },
     "jane": {
       name: "Jane Smith",
       role: "Assistant Coordinator, CODE",
-      desc: "Jane Smith supports course coordination and outreach...",
+      desc: "Jane Smith supports course coordination and outreach. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut.",
       image: "images/andrew.jpg"
     }
+    // Add more entries here with keys matching data-employee attributes.
   };
 
+  // helper: open modal and populate
   function openModalById(id) {
     const data = employeeData[id];
-    if (!data) return;
+    if (!data) {
+      console.warn("No employee data for:", id);
+      return;
+    }
 
+    // Removed modalName and modalRole updates
     document.getElementById("modalDesc").innerText = data.desc;
     document.getElementById("modalImage").src = data.image;
+
+    // Footer now holds name + role
     document.getElementById("modalBadgeName").innerText = data.name;
     document.getElementById("modalBadgeRole").innerText = data.role;
 
     const modal = document.getElementById("employeeModal");
     modal.classList.add("open");
     modal.setAttribute("aria-hidden", "false");
+    // trap focus or set focus to close for accessibility
     document.querySelector(".modal-close").focus();
   }
 
@@ -214,27 +361,107 @@
     modal.setAttribute("aria-hidden", "true");
   }
 
+  // Attach event listeners after DOM loads
   document.addEventListener("DOMContentLoaded", function () {
+
+    // attach click handlers to all view-profile links
     document.querySelectorAll(".view-profile").forEach(function (el) {
       el.addEventListener("click", function (e) {
         e.preventDefault();
-        openModalById(el.getAttribute("data-employee"));
+        const id = el.getAttribute("data-employee");
+        if (id) {
+          openModalById(id);
+        }
       });
     });
 
+    // close button
     const closeBtn = document.querySelector(".modal-close");
     if (closeBtn) closeBtn.addEventListener("click", closeModal);
 
+    // click outside modal-content closes modal
     const modal = document.getElementById("employeeModal");
     modal.addEventListener("click", function (e) {
       if (e.target === modal) closeModal();
     });
 
+    // ESC closes modal
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape") closeModal();
     });
   });
+
+
+// Data and functions for the NEW Team Member Profile Modal
+const teamMemberData = {
+  "sangeetha": {
+    name: "Sangeetha Jayakumar",
+    role: "Accounts Lead, NPTEL",
+    leftRoleDesc: "Sangeetha manages the financial operations for NPTEL projects within CODE, ensuring budget adherence and transparent accounting practices for all digital education initiatives.",
+    desc: "Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed diam nonummy nibh euismod tincidunt ut laoreet dolore magna aliquam erat volutpat. Ut wisi enim ad minim veniam, quis nostrud exerci tation ullamcorper suscipit lobortis nisl ut aliquip ex ea commodo consequat.",
+    image: "images/employee.png" // Example image path
+  },
+  "another": {
+    name: "Another Employee",
+    role: "Their Role, Department",
+    leftRoleDesc: "This employee contributes to the team by focusing on key departmental tasks and collaborating on various projects to drive the centre's objectives forward.",
+    desc: "Duis autem vel eum iriure dolor in hendrerit in vulputate velit esse molestie consequat, vel illum dolore eu feugiat nulla facilisis at vero eros et accumsan et iusto odio dignissim qui blandit praesent luptatum zzril delenit augue duis dolore te feugait.",
+    image: "images/employee.png" // Example image path
+  }
+  // Add more team members here, matching the key with the data-employee attribute
+};
+
+function openProfileModalById(id) {
+  const data = teamMemberData[id];
+  if (!data) return;
+
+  document.getElementById("profileModalImage").src = data.image;
+  document.getElementById("profileModalName").innerText = data.name;
+  document.getElementById("profileModalRole").innerText = data.role;
+  document.getElementById("profileModalDesc").innerText = data.desc;
+  document.getElementById("profileModalLeftRoleDesc").innerText = data.leftRoleDesc;
+
+  const modal = document.getElementById("profileDetailModal");
+  modal.classList.add("open");
+  modal.setAttribute("aria-hidden", "false");
+  document.querySelector(".profile-detail-modal-close").focus();
+}
+
+function closeProfileModal() {
+  const modal = document.getElementById("profileDetailModal");
+  modal.classList.remove("open");
+  modal.setAttribute("aria-hidden", "true");
+}
+
+// Attach event listeners specifically for the new modal and new cards
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".employee-profile-card .view-profile-link").forEach(function (el) {
+    el.addEventListener("click", function (e) {
+      e.preventDefault();
+      const id = el.getAttribute("data-employee");
+      if (id) {
+        openProfileModalById(id);
+      }
+    });
+  });
+
+  const closeBtn = document.querySelector(".profile-detail-modal-close");
+  if (closeBtn) closeBtn.addEventListener("click", closeProfileModal);
+
+  const modal = document.getElementById("profileDetailModal");
+  modal.addEventListener("click", function (e) {
+    if (e.target === modal) closeProfileModal();
+  });
+
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.getElementById("profileDetailModal").classList.contains("open")) {
+      closeProfileModal();
+    }
+  });
+});
+
+
 </script>
 
-</body>
-</html>
+
+{% endblock %}
